@@ -1,5 +1,6 @@
 
 import React from 'react';
+import { useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Home from './pages/Home';
 import About from './pages/About';
@@ -12,6 +13,21 @@ import ScrollToTop from './components/ScrollToTop';
 import 'bootstrap/dist/js/bootstrap.bundle.min'; // includes Popper
 
 function App() {
+ 
+  useEffect(() => {
+    const backendUrl = "https://jananyawebsitebackend.onrender.com"; // 👈 Replace with your backend URL
+
+    const pingServer = () => {
+      fetch(backendUrl).catch(() => {
+        /* silently ignore errors */
+      });
+    };
+
+    pingServer(); // Initial ping
+    const interval = setInterval(pingServer, 10 * 60 * 1000); // Every 10 minutes
+
+    return () => clearInterval(interval);
+  }, []);
   return (
     <>
       <style>{`
