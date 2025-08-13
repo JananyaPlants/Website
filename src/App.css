@@ -1,0 +1,9 @@
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #f8fdf8;
+  color: #2e7d32;
+}
+
+h1, h2, h3, .navbar-brand {
+  font-family: 'Lora', serif;
+}
